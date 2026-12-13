@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#eef4f9"/>
+  <text x="64" y="330" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="300" font-weight="500" fill="#bdcedc">404</text>
+  <g font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="56" font-weight="500" fill="#51687c">
+    <text x="1128" y="150" text-anchor="end">400</text>
+    <text x="1128" y="230" text-anchor="end">409</text>
+    <text x="1128" y="310" text-anchor="end" fill="#b3261e" text-decoration="line-through">500</text>
+  </g>
+  <text x="72" y="560" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="72" font-weight="500" fill="#192d41">P2025 &#8594; 404</text>
+  <text x="76" y="610" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="28" fill="#51687c">PrismaClientKnownRequestError</text>
+</svg>

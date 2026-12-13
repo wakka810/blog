@@ -1,0 +1,7 @@
+.env*
+*.db*
+docs/
+devtools/
+src/generated/
+src/app/admin/
+src/app/api/admin/

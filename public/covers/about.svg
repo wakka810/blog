@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#eef4f9"/>
+  <rect x="72" y="72" width="168" height="168" rx="32" fill="#192d41"/>
+  <path d="M109 131l26 26-26 26" fill="none" stroke="#fbfdff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="151" y="172" width="52" height="16" rx="5" fill="#83cff9"/>
+  <text x="72" y="560" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="88" font-weight="500" fill="#192d41">wakka.log</text>
+  <text x="76" y="610" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="28" fill="#51687c">about this blog</text>
+</svg>

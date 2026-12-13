@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#eef4f9"/>
+  <g fill="none" stroke-linecap="round" stroke-width="22">
+    <path d="M1010 250a170 170 0 1 1-50-120" stroke="#226999"/>
+    <path d="M940 250a100 100 0 1 1-29-71" stroke="#bdcedc"/>
+  </g>
+  <path d="M985 78l-10 78-72-30z" fill="#226999"/>
+  <text x="72" y="560" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="72" font-weight="500" fill="#192d41">mutate(key =&gt; ...)</text>
+  <text x="76" y="610" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="28" fill="#51687c">useSWR / revalidation</text>
+</svg>

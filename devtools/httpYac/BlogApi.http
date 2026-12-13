@@ -1,0 +1,75 @@
+# [Ctrl]+[Alt]+[R] で各セクションを実行
+# @post_id と @category_id は、一覧取得のレスポンスに含まれる id に置き換える
+
+@base = http://localhost:3000
+@post_id = 00000000-0000-0000-0000-000000000000
+@category_id = 00000000-0000-0000-0000-000000000000
+
+### カテゴリ一覧の取得 (投稿数つき)
+GET {{base}}/api/categories
+
+### カテゴリの作成
+POST {{base}}/api/admin/categories
+Content-Type: application/json
+
+{
+  "name": "Next.js"
+}
+
+### カテゴリの名前を変更
+PUT {{base}}/api/admin/categories/{{category_id}}
+Content-Type: application/json
+
+{
+  "name": "Next.js 16"
+}
+
+### カテゴリの削除
+DELETE {{base}}/api/admin/categories/{{category_id}}
+
+### 投稿記事一覧の取得 (総件数は X-Total-Count ヘッダ)
+GET {{base}}/api/posts
+
+### 投稿記事一覧の取得 (検索・絞り込み・並び順・ページ送り)
+# sort: newest | oldest | updated | title
+# categoryId: カテゴリの id、または none (カテゴリ未設定)
+GET {{base}}/api/posts?q=zod&categoryId={{category_id}}&sort=updated&page=1&pageSize=5
+
+### 投稿記事 (単体) の取得
+GET {{base}}/api/posts/{{post_id}}
+
+### 投稿記事の作成
+POST {{base}}/api/admin/posts
+Content-Type: application/json
+
+{
+  "title": "投稿X",
+  "content": "<p>投稿Xの本文。</p>",
+  "coverImageURL": "/covers/about.svg",
+  "categoryIds": ["{{category_id}}"]
+}
+
+### 投稿記事の更新 (カテゴリは送った内容で付け替える)
+PUT {{base}}/api/admin/posts/{{post_id}}
+Content-Type: application/json
+
+{
+  "title": "投稿Z",
+  "content": "<h2>見出し</h2><p>投稿Zの本文。</p>",
+  "coverImageURL": "/covers/about.svg",
+  "categoryIds": []
+}
+
+### 投稿記事の削除
+DELETE {{base}}/api/admin/posts/{{post_id}}
+
+### 400 になる例: 項目ごとのエラーが issues に入る
+POST {{base}}/api/admin/posts
+Content-Type: application/json
+
+{
+  "title": "",
+  "content": "<p></p>",
+  "coverImageURL": "not-a-url",
+  "categoryIds": []
+}

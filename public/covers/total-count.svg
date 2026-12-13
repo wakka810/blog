@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#192d41"/>
+  <g fill="#fbfdff" opacity=".16">
+    <rect x="72" y="96" width="640" height="44" rx="6"/>
+    <rect x="72" y="164" width="640" height="44" rx="6"/>
+    <rect x="72" y="232" width="640" height="44" rx="6"/>
+    <rect x="72" y="300" width="640" height="44" rx="6"/>
+  </g>
+  <rect x="72" y="164" width="640" height="44" rx="6" fill="#83cff9"/>
+  <text x="1128" y="330" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="260" font-weight="500" fill="#83cff9">42</text>
+  <text x="72" y="560" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="72" font-weight="500" fill="#fbfdff">X-Total-Count</text>
+  <text x="76" y="610" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="28" fill="#acbfd1">GET /api/posts</text>
+</svg>
