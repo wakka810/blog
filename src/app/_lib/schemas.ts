@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { isBlankHtml } from "./html";
-import { isImageLocation } from "./url";
+import { isCoverImage } from "./url";
 
 export const TITLE_MAX = 100;
 const CONTENT_MAX = 100_000;
@@ -17,14 +17,14 @@ export const postInputSchema = z.object({
     .string("本文を入力してください")
     .max(CONTENT_MAX, "本文が長すぎます")
     .refine((html) => !isBlankHtml(html), "本文を入力してください"),
-  coverImageURL: z
-    .string("カバー画像のURLを入力してください")
+  coverImageKey: z
+    .string("カバー画像を指定してください")
     .trim()
-    .min(1, "カバー画像のURLを入力してください")
+    .min(1, "カバー画像を指定してください")
     .max(2000, "URLが長すぎます")
     .refine(
-      isImageLocation,
-      "http(s):// で始まるURLか、/ で始まるサイト内パスを入力してください",
+      isCoverImage,
+      "画像をアップロードするか、http(s):// で始まるURLを入力してください",
     ),
   categoryIds: z
     .array(z.string().min(1), "カテゴリの指定が正しくありません")

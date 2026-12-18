@@ -9,6 +9,10 @@ type RouteParams = {
 
 const linkSelect = { id: true, title: true } as const;
 
+// デプロイ先で古い一覧が返らないよう、サーバ側のキャッシュを無効にする。
+export const revalidate = 0;
+export const dynamic = "force-dynamic";
+
 export const GET = async (req: NextRequest, routeParams: RouteParams) => {
   try {
     const { id } = await routeParams.params;

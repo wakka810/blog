@@ -14,7 +14,6 @@
     "@fortawesome/free-solid-svg-icons": "7.3.1",
     "@fortawesome/react-fontawesome": "3.5.0",
     "@hookform/resolvers": "7.0.12",
-    "@prisma/adapter-better-sqlite3": "7.10.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "7.10.1",
     "@supabase/supabase-js": "^2.120.1",
@@ -52,7 +51,6 @@
   "allowScripts": {
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
-    "better-sqlite3@12.11.1": true,
     "esbuild@0.28.2": true,
     "unrs-resolver@1.13.0": true
   }

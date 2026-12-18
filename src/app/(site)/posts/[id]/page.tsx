@@ -64,7 +64,7 @@ const Article: React.FC<ArticleProps> = (props) => {
       </header>
 
       <CoverImage
-        src={post.coverImageURL}
+        src={post.coverImageKey}
         alt=""
         preload
         className="mx-auto mt-6 max-w-md rounded-md border border-line"

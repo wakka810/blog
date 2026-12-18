@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { categoryInputSchema } from "@/app/_lib/schemas";
+import { requireAdmin } from "../../../_lib/auth";
 import { errorResponse, parseJsonBody } from "../../../_lib/http";
 
 type RouteParams = {
@@ -9,6 +10,7 @@ type RouteParams = {
 
 export const PUT = async (req: NextRequest, routeParams: RouteParams) => {
   try {
+    await requireAdmin(req);
     const { id } = await routeParams.params;
     const { name } = await parseJsonBody(req, categoryInputSchema);
     const category = await prisma.category.update({
@@ -27,6 +29,7 @@ export const PUT = async (req: NextRequest, routeParams: RouteParams) => {
 
 export const DELETE = async (req: NextRequest, routeParams: RouteParams) => {
   try {
+    await requireAdmin(req);
     const { id } = await routeParams.params;
     const category = await prisma.category.delete({ where: { id } });
     return NextResponse.json({ msg: `「${category.name}」を削除しました。` });

@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowUpFromBracket } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "cn";
 import AdminPageHeader from "@/app/_components/admin/AdminPageHeader";
 import CategoryPicker from "@/app/_components/admin/CategoryPicker";
@@ -20,6 +22,7 @@ import Field, {
 import { useToast } from "@/app/_components/ui/Toast";
 import { useRevalidateBlogData } from "@/app/_hooks/useBlogData";
 import { api, ApiError, errorMessage } from "@/app/_lib/api";
+import { COVER_IMAGE_MAX_MB, uploadCoverImage } from "@/app/_lib/coverImage";
 import { clearDraft, readDraft, writeDraft } from "@/app/_lib/draft";
 import { formatDateTime } from "@/app/_lib/format";
 import {
@@ -28,13 +31,13 @@ import {
   type PostFormValues,
   type PostInput,
 } from "@/app/_lib/schemas";
-import { isImageLocation } from "@/app/_lib/url";
+import { isCoverImage } from "@/app/_lib/url";
 import type { PostDetail } from "@/app/_types/Post";
 
 const EMPTY_VALUES: PostFormValues = {
   title: "",
   content: "",
-  coverImageURL: "",
+  coverImageKey: "",
   categoryIds: [],
 };
 
@@ -45,20 +48,20 @@ type SavedPost = {
   id: string;
   title: string;
   content: string;
-  coverImageURL: string;
+  coverImageKey: string;
 };
 
 const toFormValues = (post: PostDetail): PostFormValues => ({
   title: post.title,
   content: post.content,
-  coverImageURL: post.coverImageURL,
+  coverImageKey: post.coverImageKey,
   categoryIds: post.categories.map((category) => category.id),
 });
 
 const isSameValues = (a: PostFormValues, b: PostFormValues) =>
   a.title === b.title &&
   a.content === b.content &&
-  a.coverImageURL === b.coverImageURL &&
+  a.coverImageKey === b.coverImageKey &&
   a.categoryIds.length === b.categoryIds.length &&
   a.categoryIds.every((id) => b.categoryIds.includes(id));
 
@@ -83,6 +86,8 @@ const PostEditor: React.FC<Props> = (props) => {
     return draft && !isSameValues(draft, initialValues) ? draft : null;
   });
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   const {
     register,
@@ -90,14 +95,37 @@ const PostEditor: React.FC<Props> = (props) => {
     handleSubmit,
     reset,
     setError,
+    setValue,
     formState: { errors, isDirty, isSubmitting },
   } = useForm<PostFormValues, unknown, PostInput>({
     resolver: zodResolver(postInputSchema),
     defaultValues: initialValues,
   });
   const values = useWatch({ control });
-  const coverImageURL = values.coverImageURL?.trim() ?? "";
+  const coverImageKey = values.coverImageKey?.trim() ?? "";
   const isBusy = isSubmitting || isDeleting;
+
+  const handleCoverImageFile = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+    // 同じファイルを選び直しても change イベントが起きるようにする。
+    event.target.value = "";
+    if (!file) return;
+
+    setIsUploading(true);
+    try {
+      const key = await uploadCoverImage(file);
+      setValue("coverImageKey", key, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : errorMessage(error));
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const flushDraft = useCallback(() => {
     if (!pendingDraft.current) return;
@@ -333,34 +361,51 @@ const PostEditor: React.FC<Props> = (props) => {
           </Panel>
 
           <Panel title="カバー画像">
+            <input
+              ref={fileInput}
+              type="file"
+              accept="image/*"
+              hidden
+              aria-label="アップロードする画像"
+              onChange={handleCoverImageFile}
+            />
+            <Button
+              loading={isUploading}
+              onClick={() => fileInput.current?.click()}
+              className="mb-3 w-full"
+            >
+              {!isUploading && <FontAwesomeIcon icon={faArrowUpFromBracket} />}
+              画像をアップロード
+            </Button>
             <Field
-              id="coverImageURL"
-              label="画像のURL"
-              error={errors.coverImageURL?.message}
+              id="coverImageKey"
+              label="画像の保存先またはURL"
+              error={errors.coverImageKey?.message}
+              hint={`アップロード（${COVER_IMAGE_MAX_MB}MB まで）すると自動で入力されます`}
               required
             >
               <input
-                id="coverImageURL"
+                id="coverImageKey"
                 type="text"
-                inputMode="url"
                 autoComplete="off"
                 placeholder="https://"
                 aria-required
-                aria-invalid={!!errors.coverImageURL}
+                aria-invalid={!!errors.coverImageKey}
                 aria-describedby={describedBy(
-                  "coverImageURL",
-                  errors.coverImageURL?.message,
+                  "coverImageKey",
+                  errors.coverImageKey?.message,
+                  "hint",
                 )}
                 className={cn(
-                  controlClass(!!errors.coverImageURL),
+                  controlClass(!!errors.coverImageKey),
                   "h-10 text-sm",
                 )}
-                {...register("coverImageURL")}
+                {...register("coverImageKey")}
               />
             </Field>
-            {isImageLocation(coverImageURL) && (
+            {isCoverImage(coverImageKey) && (
               <CoverImage
-                src={coverImageURL}
+                src={coverImageKey}
                 alt="カバー画像のプレビュー"
                 className="mt-3 rounded border border-line"
               />

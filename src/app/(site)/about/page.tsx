@@ -21,7 +21,8 @@ const DESCRIPTION =
 
 const STACK = [
   ["フレームワーク", "Next.js 16 (App Router) / React 19 / TypeScript"],
-  ["データ", "Prisma 7 + SQLite"],
+  ["データ", "Prisma 7 + PostgreSQL (Supabase)"],
+  ["認証・画像", "Supabase Auth / Supabase Storage"],
   ["画面", "Tailwind CSS 4 / SWR / React Hook Form + Zod / Tiptap"],
 ];
 

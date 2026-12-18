@@ -2,7 +2,7 @@
 
 **公開デモ（Vercel）**　<https://wakka-log.vercel.app/>
 
-サンプル記事7件の閲覧・検索・カテゴリ絞り込みを試せます。[管理画面](#管理画面)はローカル環境で、管理者としてログインすると使えます。
+記事の閲覧・検索・カテゴリ絞り込みを試せます。[管理画面](#管理画面)は、管理者としてログインすると使えます。
 
 開発中に調べたことや設計の理由を書き残すために、Next.js で作った技術ブログです。記事をすばやく探せることと、執筆を中断しても続きから書けることを重視しました。
 
@@ -126,7 +126,8 @@
 </table>
 
 - 新規作成と編集で共通のエディタを使い、ビジュアル編集と HTML の直接編集を切り替えられます。
-- 投稿画面を離れずにカテゴリを追加し、カバー画像をプレビューできます。公開後は作成した記事が開きます。
+- 投稿画面を離れずにカテゴリを追加できます。公開後は作成した記事が開きます。
+- カバー画像は Supabase Storage にアップロードするか、URL で指定します。ファイル名を内容の SHA-256 にするので、日本語のファイル名でも保存でき、同じ画像は重複しません。
 - 画面と API で Zod の入力規則を共有し、React Hook Form で最初のエラーがある欄にフォーカスを移します。
 
 ![新規投稿で見出しと太字を付け、HTML 表示に切り替える様子](docs/images/demo-editor.gif)
@@ -187,11 +188,10 @@
 - **画面**　Next.js 16（App Router）、React 19、TypeScript、Tailwind CSS 4、SWR
 - **投稿フォーム**　Tiptap 3、React Hook Form、Zod 4、DOMPurify
 - **データ管理**　Next.js Route Handlers、Prisma 7、PostgreSQL（Supabase）
-- **認証**　Supabase Auth（`@supabase/supabase-js`）
+- **認証・画像**　Supabase Auth、Supabase Storage（`@supabase/supabase-js`）
+- **公開**　Vercel、GitHub Actions（Supabase の停止を防ぐ1日1回のアクセス）
 
 ## 動かし方
-
-管理画面はログインが必要ですが、書き込み用 API（`/api/admin/*`）にはまだ認可がないため、Vercel の公開デモからは管理画面と書き込み用 API を除外しています。公開デモだけは、ビルド時に作成した読み取り専用の SQLite を使います。
 
 Node.js 24.22.1 以降（22 系は 22.23.4 以降、26 系は 26.12.1 以降）と [Supabase](https://supabase.com/) のプロジェクトを用意し、プロジェクト直下の `.env` に次の4行を記載します。
 
@@ -215,11 +215,13 @@ npx prisma db push
 
 サンプル記事を入れる場合だけ `npx prisma db seed` を実行します。**既存の投稿とカテゴリはすべて削除されます。**
 
-SQLite（`dev.db`）で作成した投稿とカテゴリは PostgreSQL には引き継がれません。必要な記事は、切り替える前に控えておいてください。
-
 投稿とカテゴリは Prisma からだけ読み書きします。Supabase のプロジェクト作成時に「Enable RLS on new tables automatically」を有効にしていない場合は、「Table Editor」で3つのテーブルの RLS を有効にし、公開キーを使った Data API からの読み書きを防いでください。
 
-Supabase の「Authentication」→「Users」→「Add user」で管理者を1人作成します（「Auto confirm user?」にチェック）。作成後は「Sign In / Providers」で「Allow new users to sign up」をオフにします。
+Supabase の「Authentication」→「Users」→「Add user」で管理者を1人作成します（「Auto confirm user?」にチェック）。作成後は「Sign In / Providers」で「Allow new users to sign up」をオフにします。管理用 API はログイン済みのユーザをすべて管理者として扱うため、この設定は必須です。
+
+カバー画像のアップロード先として、「Storage」で `cover-image` という名前の Public bucket を作成します。「Policies」で「Give users access to a folder only to authenticated users」のテンプレートを選び、SELECT・INSERT・UPDATE・DELETE のすべてにチェックを入れて保存します。
+
+Vercel に公開するときは、`.env` と同じ4つの環境変数をプロジェクトの「Environment Variables」に設定します。
 
 `npm run dev` で起動し、[記事一覧](http://localhost:3000) を開きます。[管理画面](http://localhost:3000/admin) は、[ログイン](http://localhost:3000/login) すると使えます。
 
@@ -237,4 +239,6 @@ Supabase の「Authentication」→「Users」→「Add user」で管理者を1�
 | カテゴリの作成       | POST        | [`/api/admin/categories`](src/app/api/admin/categories/route.ts)           |
 | カテゴリの更新・削除 | PUT・DELETE | [`/api/admin/categories/[id]`](src/app/api/admin/categories/[id]/route.ts) |
 
-[リクエスト例（httpYac）](devtools/httpYac/BlogApi.http) · [一覧のクエリ](src/app/_lib/postQuery.ts) · [投稿データの処理](src/app/api/_lib/posts.ts) · [エラー処理](src/app/api/_lib/http.ts)
+`/api/admin/*` は、`Authorization` ヘッダに Supabase のアクセストークンが必要です。トークンが無い、または無効な場合は 401 を返します（[トークンの検証](src/app/api/_lib/auth.ts) · [トークンの送信](src/app/_lib/api.ts)）。
+
+[リクエスト例（httpYac）](devtools/httpYac/BlogApi.http) · [画像のアップロード](src/app/_lib/coverImage.ts) · [一覧のクエリ](src/app/_lib/postQuery.ts) · [投稿データの処理](src/app/api/_lib/posts.ts) · [エラー処理](src/app/api/_lib/http.ts)

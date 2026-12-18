@@ -4,12 +4,16 @@
 @base = http://localhost:3000
 @post_id = 00000000-0000-0000-0000-000000000000
 @category_id = 00000000-0000-0000-0000-000000000000
+# 管理用 API (/api/admin/*) に必要。ログイン後、開発者ツールの
+# Application > Local Storage > sb-XXXX-auth-token の access_token を貼り付ける
+@token = eyJ...
 
 ### カテゴリ一覧の取得 (投稿数つき)
 GET {{base}}/api/categories
 
 ### カテゴリの作成
 POST {{base}}/api/admin/categories
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -18,6 +22,7 @@ Content-Type: application/json
 
 ### カテゴリの名前を変更
 PUT {{base}}/api/admin/categories/{{category_id}}
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -26,6 +31,7 @@ Content-Type: application/json
 
 ### カテゴリの削除
 DELETE {{base}}/api/admin/categories/{{category_id}}
+Authorization: Bearer {{token}}
 
 ### 投稿記事一覧の取得 (総件数は X-Total-Count ヘッダ)
 GET {{base}}/api/posts
@@ -40,36 +46,43 @@ GET {{base}}/api/posts/{{post_id}}
 
 ### 投稿記事の作成
 POST {{base}}/api/admin/posts
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "title": "投稿X",
   "content": "<p>投稿Xの本文。</p>",
-  "coverImageURL": "/covers/about.svg",
+  "coverImageKey": "/covers/about.svg",
   "categoryIds": ["{{category_id}}"]
 }
 
 ### 投稿記事の更新 (カテゴリは送った内容で付け替える)
 PUT {{base}}/api/admin/posts/{{post_id}}
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "title": "投稿Z",
   "content": "<h2>見出し</h2><p>投稿Zの本文。</p>",
-  "coverImageURL": "/covers/about.svg",
+  "coverImageKey": "/covers/about.svg",
   "categoryIds": []
 }
 
 ### 投稿記事の削除
 DELETE {{base}}/api/admin/posts/{{post_id}}
+Authorization: Bearer {{token}}
 
 ### 400 になる例: 項目ごとのエラーが issues に入る
 POST {{base}}/api/admin/posts
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "title": "",
   "content": "<p></p>",
-  "coverImageURL": "not-a-url",
+  "coverImageKey": "not-a-url",
   "categoryIds": []
 }
+
+### 401 になる例: トークンを付けない
+DELETE {{base}}/api/admin/posts/{{post_id}}

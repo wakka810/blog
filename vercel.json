@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["hnd1"],
-  "buildCommand": "export DATABASE_URL=file:./demo.db DIRECT_URL=file:./demo.db && sed -i 's/provider = \"postgresql\"/provider = \"sqlite\"/' prisma/schema.prisma && prisma generate && prisma db push && prisma db seed && NEXT_PUBLIC_DEMO=1 next build"
+  "regions": ["dub1"],
+  "buildCommand": "prisma generate && next build"
 }

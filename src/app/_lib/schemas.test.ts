@@ -5,7 +5,7 @@ import { categoryInputSchema, postInputSchema, toFieldErrors } from "./schemas";
 const validPost = {
   title: "タイトル",
   content: "<p>本文</p>",
-  coverImageURL: "https://example.com/cover.png",
+  coverImageKey: "https://example.com/cover.png",
   categoryIds: ["a", "b"],
 };
 
@@ -25,16 +25,31 @@ test("カテゴリIDの重複は1つにまとめる", () => {
 test("サイト内パスのカバー画像を受け付ける", () => {
   const result = postInputSchema.safeParse({
     ...validPost,
-    coverImageURL: "/covers/a.svg",
+    coverImageKey: "/covers/a.svg",
   });
   assert.equal(result.success, true);
+});
+
+test("アップロードした画像のキーを受け付ける", () => {
+  const key = `private/${"0123456789abcdef".repeat(4)}`;
+  assert.equal(
+    postInputSchema.safeParse({ ...validPost, coverImageKey: key }).success,
+    true,
+  );
+  for (const coverImageKey of ["private/abc", `public/${"a".repeat(64)}`]) {
+    assert.equal(
+      postInputSchema.safeParse({ ...validPost, coverImageKey }).success,
+      false,
+      coverImageKey,
+    );
+  }
 });
 
 test("空のタイトル、空の本文、不正なURLを項目ごとに報告する", () => {
   const result = postInputSchema.safeParse({
     title: "   ",
     content: "<p></p>",
-    coverImageURL: "javascript:alert(1)",
+    coverImageKey: "javascript:alert(1)",
     categoryIds: [],
   });
   assert.equal(result.success, false);
@@ -42,7 +57,7 @@ test("空のタイトル、空の本文、不正なURLを項目ごとに報告�
   const errors = toFieldErrors(result.error);
   assert.deepEqual(Object.keys(errors).sort(), [
     "content",
-    "coverImageURL",
+    "coverImageKey",
     "title",
   ]);
 });
@@ -50,7 +65,7 @@ test("空のタイトル、空の本文、不正なURLを項目ごとに報告�
 test("プロトコル相対URL (//example.com) は受け付けない", () => {
   const result = postInputSchema.safeParse({
     ...validPost,
-    coverImageURL: "//example.com/a.png",
+    coverImageKey: "//example.com/a.png",
   });
   assert.equal(result.success, false);
 });

@@ -15,7 +15,7 @@ export const postSelect = {
   id: true,
   title: true,
   content: true,
-  coverImageURL: true,
+  coverImageKey: true,
   createdAt: true,
   updatedAt: true,
   categories: {
@@ -29,7 +29,7 @@ type PostRow = Prisma.PostGetPayload<{ select: typeof postSelect }>;
 const toShared = (row: PostRow) => ({
   id: row.id,
   title: row.title,
-  coverImageURL: row.coverImageURL,
+  coverImageKey: row.coverImageKey,
   createdAt: row.createdAt.toISOString(),
   updatedAt: row.updatedAt.toISOString(),
   categories: row.categories.map(({ category }) => category),
@@ -114,7 +114,7 @@ export const toPostData = async (input: PostInput) => {
   return {
     title: input.title,
     content,
-    coverImageURL: input.coverImageURL,
+    coverImageKey: input.coverImageKey,
     categoryLinks: input.categoryIds.map((categoryId) => ({ categoryId })),
   };
 };

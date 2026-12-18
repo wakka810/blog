@@ -1,0 +1,21 @@
+name: Prevent Supabase Sleep (Daily Ping)
+
+on:
+  schedule:
+    # UTC 01:15 に実行 (JST 10:15)
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+
+jobs:
+  make_request:
+    runs-on: ubuntu-latest
+    env:
+      TZ: "Asia/Tokyo"
+    steps:
+      # トップページは静的に配信されるので、データベースを読む API にアクセスする
+      - name: Send HTTP GET request
+        run: |
+          curl -X GET "https://wakka-log.vercel.app/api/posts?pageSize=1" -v --fail || exit 1
+      - name: Log request time
+        run: |
+          echo "Keep-alive ping completed at $(date)"

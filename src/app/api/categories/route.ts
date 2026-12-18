@@ -3,6 +3,10 @@ import { prisma } from "@/lib/prisma";
 import type { CategoryWithCount } from "@/app/_types/Category";
 import { errorResponse } from "../_lib/http";
 
+// デプロイ先で古い一覧が返らないよう、サーバ側のキャッシュを無効にする。
+export const revalidate = 0;
+export const dynamic = "force-dynamic";
+
 export const GET = async () => {
   try {
     const rows = await prisma.category.findMany({

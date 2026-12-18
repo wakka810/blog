@@ -1,3 +1,5 @@
+import { supabase } from "@/utils/supabase";
+
 export class ApiError extends Error {
   readonly status: number;
   readonly issues: Record<string, string>;
@@ -36,6 +38,15 @@ const request = async (path: string, init?: RequestInit): Promise<Response> => {
   return res;
 };
 
+// 管理用 API には、ログイン中のユーザのアクセストークンを付けて送る。
+const authHeaders = async (path: string): Promise<Record<string, string>> => {
+  if (!path.startsWith("/api/admin/")) return {};
+  const { data } = await supabase.auth.getSession();
+  return data.session
+    ? { Authorization: `Bearer ${data.session.access_token}` }
+    : {};
+};
+
 const send = async <T>(
   method: string,
   path: string,
@@ -43,8 +54,10 @@ const send = async <T>(
 ): Promise<T> => {
   const res = await request(path, {
     method,
-    headers:
-      body === undefined ? undefined : { "Content-Type": "application/json" },
+    headers: {
+      ...(await authHeaders(path)),
+      ...(body !== undefined && { "Content-Type": "application/json" }),
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   return res.json();

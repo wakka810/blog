@@ -81,7 +81,7 @@ await prisma.post.update({
   data: {
     title,
     content,
-    coverImageURL,
+    coverImageKey,
     categories: {
       deleteMany: {},
       create: categoryIds.map((categoryId) => ({ categoryId })),
@@ -186,9 +186,6 @@ mutate((key) => typeof key === "string" && key.startsWith("/api/"));`),
   },
 ];
 
-// デモを再デプロイしても、記事やカテゴリを共有した URL が変わらないようにする。
-const isDemo = process.env.DATABASE_URL === "file:./demo.db";
-
 const main = async () => {
   await prisma.postCategory.deleteMany();
   await prisma.post.deleteMany();
@@ -197,7 +194,8 @@ const main = async () => {
   const categoryIds = new Map<string, string>();
   for (const name of CATEGORY_NAMES) {
     const category = await prisma.category.create({
-      data: { id: isDemo ? name : undefined, name },
+      // シードをやり直しても、記事やカテゴリを共有した URL が変わらないようにする。
+      data: { id: name, name },
     });
     categoryIds.set(name, category.id);
   }
@@ -205,10 +203,10 @@ const main = async () => {
   for (const post of POSTS) {
     const created = await prisma.post.create({
       data: {
-        id: isDemo ? post.cover.replace(/\.svg$/, "") : undefined,
+        id: post.cover.replace(/\.svg$/, ""),
         title: post.title,
         content: sanitizePostHtml(post.content.join("")),
-        coverImageURL: `/covers/${post.cover}`,
+        coverImageKey: `/covers/${post.cover}`,
         createdAt: new Date(post.createdAt),
         updatedAt: new Date(post.updatedAt ?? post.createdAt),
         categories: {

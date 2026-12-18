@@ -1,8 +1,8 @@
 "use client";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
+import AuthMenu from "@/app/_components/AuthMenu";
 import LogoMark from "@/app/_components/ui/LogoMark";
 import { site } from "@/app/_lib/site";
 
@@ -19,12 +19,6 @@ const NAV_ITEMS = [
     isActive: (pathname: string) => pathname === "/about",
   },
 ];
-
-// 公開デモには管理画面もログインも無いので、Supabase のクライアントごと読み込まない。
-const AuthMenu =
-  process.env.NEXT_PUBLIC_DEMO === "1"
-    ? null
-    : dynamic(() => import("./AuthMenu"), { ssr: false });
 
 const itemClass = (active: boolean) =>
   cn(
@@ -60,7 +54,7 @@ const Header: React.FC = () => {
               </Link>
             );
           })}
-          {AuthMenu && <AuthMenu itemClass={itemClass} />}
+          <AuthMenu itemClass={itemClass} />
         </nav>
       </div>
     </header>

@@ -101,7 +101,7 @@ const PostTable: React.FC<Props> = (props) => {
             <td className="py-3 pr-3">
               <div className="flex gap-3">
                 <CoverImage
-                  src={post.coverImageURL}
+                  src={post.coverImageKey}
                   alt=""
                   className="hidden w-20 shrink-0 self-start rounded border border-line sm:block"
                 />

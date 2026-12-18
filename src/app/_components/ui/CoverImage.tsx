@@ -4,9 +4,11 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faImage } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "cn";
+import { coverImageUrl } from "@/app/_lib/coverImage";
 import { isImageLocation } from "@/app/_lib/url";
 
 type Props = {
+  // アップロードした画像のキー、URL、サイト内パスのいずれか
   src: string;
   alt: string;
   className?: string;
@@ -14,7 +16,8 @@ type Props = {
 };
 
 const CoverImage: React.FC<Props> = (props) => {
-  const { src, alt, className, preload = false } = props;
+  const { alt, className, preload = false } = props;
+  const src = coverImageUrl(props.src);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   if (!isImageLocation(src) || failedSrc === src) {

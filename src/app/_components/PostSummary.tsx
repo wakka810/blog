@@ -64,7 +64,7 @@ const PostSummary: React.FC<Props> = (props) => {
         </p>
       </div>
       <CoverImage
-        src={post.coverImageURL}
+        src={post.coverImageKey}
         alt=""
         preload={featured}
         className={cn(

@@ -4,7 +4,7 @@ export type PostSummary = {
   id: string;
   title: string;
   excerpt: string;
-  coverImageURL: string;
+  coverImageKey: string;
   createdAt: string;
   updatedAt: string;
   categories: Category[];
