@@ -10,3 +10,11 @@ if (!url || !publishableKey) {
 }
 
 export const supabase = createClient(url, publishableKey);
+
+// 認証サーバに接続できなくても、このブラウザに保存したセッションは必ず削除する。
+export const signOut = async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    await supabase.auth.signOut({ scope: "local" });
+  }
+};

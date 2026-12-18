@@ -54,6 +54,10 @@ test("ログインページへのパスに、戻り先を付ける", () => {
   assert.equal(loginPath("/admin"), "/login");
   assert.equal(loginPath("/posts/1"), "/login");
   assert.equal(
+    loginPath("/admin/posts?q=a&page=2"),
+    "/login?next=%2Fadmin%2Fposts%3Fq%3Da%26page%3D2",
+  );
+  assert.equal(
     loginPath("/admin/posts/new"),
     "/login?next=%2Fadmin%2Fposts%2Fnew",
   );

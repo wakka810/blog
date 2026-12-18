@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "cn";
 import { useAuth } from "@/app/_hooks/useAuth";
-import { supabase } from "@/utils/supabase";
+import { signOut } from "@/utils/supabase";
 
 type Props = {
   itemClass: (active: boolean) => string;
@@ -17,7 +17,7 @@ const AuthMenu: React.FC<Props> = (props) => {
   const { isLoading, session } = useAuth();
 
   const logout = async () => {
-    await supabase.auth.signOut();
+    await signOut();
     router.replace("/");
   };
 
