@@ -215,6 +215,10 @@ npx prisma db push
 
 サンプル記事を入れる場合だけ `npx prisma db seed` を実行します。**既存の投稿とカテゴリはすべて削除されます。**
 
+SQLite（`dev.db`）で作成した投稿とカテゴリは PostgreSQL には引き継がれません。必要な記事は、切り替える前に控えておいてください。
+
+投稿とカテゴリは Prisma からだけ読み書きします。Supabase のプロジェクト作成時に「Enable RLS on new tables automatically」を有効にしていない場合は、「Table Editor」で3つのテーブルの RLS を有効にし、公開キーを使った Data API からの読み書きを防いでください。
+
 Supabase の「Authentication」→「Users」→「Add user」で管理者を1人作成します（「Auto confirm user?」にチェック）。作成後は「Sign In / Providers」で「Allow new users to sign up」をオフにします。
 
 `npm run dev` で起動し、[記事一覧](http://localhost:3000) を開きます。[管理画面](http://localhost:3000/admin) は、[ログイン](http://localhost:3000/login) すると使えます。
