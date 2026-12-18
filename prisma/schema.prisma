@@ -1,9 +1,8 @@
 // このファイルを更新したら...
 // 0. `npm run dev` や `npx prisma studio` を停止
-// 1. dev.db を削除
-// 2. npx prisma db push
-// 3. npx prisma generate
-// 4. npx prisma db seed
+// 1. npx prisma db push
+// 2. npx prisma generate
+// 3. npx prisma db seed (既存の投稿とカテゴリは削除される)
 
 generator client {
   provider = "prisma-client"
@@ -11,7 +10,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 // 投稿記事テーブル

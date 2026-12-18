@@ -9,7 +9,8 @@ export default defineConfig({
     path: "prisma/migrations",
     seed: "tsx prisma/seed.ts",
   },
+  // CLI (db push など) は Session pooler、アプリは DATABASE_URL の Transaction pooler を使う。
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: process.env["DIRECT_URL"],
   },
 });

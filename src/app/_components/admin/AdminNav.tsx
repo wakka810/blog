@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowUpRightFromSquare,
   faFileLines,
+  faRightFromBracket,
   faTags,
 } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "cn";
@@ -26,13 +27,19 @@ const NAV_ITEMS = [
   },
 ];
 
-const AdminNav: React.FC = () => {
+type Props = {
+  email?: string;
+  onLogout: () => void;
+};
+
+const AdminNav: React.FC<Props> = (props) => {
+  const { email, onLogout } = props;
   const pathname = usePathname();
   return (
     <div className="bg-ink text-paper">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-y-2 px-4 py-2 sm:gap-x-6 sm:py-3 md:px-8">
         <Link
-          href="/admin/posts"
+          href="/admin"
           className="flex items-center gap-2 font-mono font-medium"
         >
           <LogoMark inverted className="size-6" />
@@ -62,16 +69,31 @@ const AdminNav: React.FC = () => {
             );
           })}
         </nav>
-        <Link
-          href="/"
-          className="ml-auto flex items-center gap-2 rounded-md py-2 text-sm text-paper/80 hover:text-paper"
-        >
-          サイトを表示
-          <FontAwesomeIcon
-            icon={faArrowUpRightFromSquare}
-            className="text-xs"
-          />
-        </Link>
+        <div className="ml-auto flex items-center gap-x-4 text-sm">
+          {email && (
+            <span className="hidden max-w-56 truncate text-paper/60 lg:inline">
+              {email}
+            </span>
+          )}
+          <Link
+            href="/"
+            className="flex items-center gap-2 rounded-md py-2 text-paper/80 hover:text-paper"
+          >
+            サイトを表示
+            <FontAwesomeIcon
+              icon={faArrowUpRightFromSquare}
+              className="text-xs"
+            />
+          </Link>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="flex cursor-pointer items-center gap-2 rounded-md py-2 text-paper/80 hover:text-paper"
+          >
+            <FontAwesomeIcon icon={faRightFromBracket} />
+            ログアウト
+          </button>
+        </div>
       </div>
     </div>
   );

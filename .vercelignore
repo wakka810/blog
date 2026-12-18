@@ -4,4 +4,5 @@ docs/
 devtools/
 src/generated/
 src/app/admin/
+src/app/(site)/login/
 src/app/api/admin/

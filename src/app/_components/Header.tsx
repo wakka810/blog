@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
@@ -19,13 +20,19 @@ const NAV_ITEMS = [
   },
 ];
 
-if (process.env.NEXT_PUBLIC_DEMO !== "1") {
-  NAV_ITEMS.push({
-    href: "/admin/posts",
-    label: "管理",
-    isActive: () => false,
-  });
-}
+// 公開デモには管理画面もログインも無いので、Supabase のクライアントごと読み込まない。
+const AuthMenu =
+  process.env.NEXT_PUBLIC_DEMO === "1"
+    ? null
+    : dynamic(() => import("./AuthMenu"), { ssr: false });
+
+const itemClass = (active: boolean) =>
+  cn(
+    "rounded-md px-1.5 py-2 text-sm transition-colors sm:px-3 sm:py-1.5",
+    active
+      ? "bg-white/70 font-medium text-accent-strong"
+      : "text-ink-soft hover:bg-white/50 hover:text-accent-strong",
+  );
 
 const Header: React.FC = () => {
   const pathname = usePathname();
@@ -47,17 +54,13 @@ const Header: React.FC = () => {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={cn(
-                  "rounded-md px-1.5 py-2 text-sm transition-colors sm:px-3 sm:py-1.5",
-                  active
-                    ? "bg-white/70 font-medium text-accent-strong"
-                    : "text-ink-soft hover:bg-white/50 hover:text-accent-strong",
-                )}
+                className={itemClass(active)}
               >
                 {item.label}
               </Link>
             );
           })}
+          {AuthMenu && <AuthMenu itemClass={itemClass} />}
         </nav>
       </div>
     </header>

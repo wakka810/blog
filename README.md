@@ -2,7 +2,7 @@
 
 **公開デモ（Vercel）**　<https://wakka-log.vercel.app/>
 
-サンプル記事7件の閲覧・検索・カテゴリ絞り込みを試せます。[管理画面](#管理画面)はローカル環境で使えます。
+サンプル記事7件の閲覧・検索・カテゴリ絞り込みを試せます。[管理画面](#管理画面)はローカル環境で、管理者としてログインすると使えます。
 
 開発中に調べたことや設計の理由を書き残すために、Next.js で作った技術ブログです。記事をすばやく探せることと、執筆を中断しても続きから書けることを重視しました。
 
@@ -17,6 +17,8 @@
 | [トップページ](#トップページ)             | `/`                      | [`page.tsx`](<src/app/(site)/page.tsx>) · [記事カード](src/app/_components/PostSummary.tsx) · [絞り込み](src/app/_hooks/usePostListUrl.ts) · [検索](src/app/api/_lib/search.ts)                                                    |
 | [記事ページ](#記事ページ)                 | `/posts/[id]`            | [`page.tsx`](<src/app/(site)/posts/[id]/page.tsx>) · [本文の処理](src/app/_lib/html.ts) · [スタイル](src/app/globals.css)                                                                                                          |
 | [About](#about)                           | `/about`                 | [`page.tsx`](<src/app/(site)/about/page.tsx>)                                                                                                                                                                                      |
+| [ログイン](#ログイン)                     | `/login`                 | [`page.tsx`](<src/app/(site)/login/page.tsx>) · [認証状態の取得](src/app/_hooks/useAuth.ts) · [入力規則と移動先](src/app/_lib/auth.ts) · [Supabase クライアント](src/utils/supabase.ts)                                            |
+| [管理メニュー](#管理メニュー)             | `/admin`                 | [`page.tsx`](src/app/admin/page.tsx) · [ルートガード](src/app/_hooks/useRouteGuard.ts) · [共通レイアウト](src/app/admin/layout.tsx)                                                                                                |
 | [投稿の一覧](#投稿の一覧)                 | `/admin/posts`           | [`page.tsx`](src/app/admin/posts/page.tsx) · [投稿の表](src/app/_components/admin/PostTable.tsx) · [確認ダイアログ](src/app/_components/ui/ConfirmDialog.tsx) · [通知](src/app/_components/ui/Toast.tsx)                           |
 | [投稿の新規作成](#投稿の新規作成)         | `/admin/posts/new`       | [`page.tsx`](src/app/admin/posts/new/page.tsx) · [投稿フォーム](src/app/_components/admin/PostEditor.tsx) · [エディタ](src/app/_components/editor/RichTextEditor.tsx) · [ツールバー](src/app/_components/editor/EditorToolbar.tsx) |
 | [投稿の編集](#投稿の編集)                 | `/admin/posts/[id]`      | [`page.tsx`](src/app/admin/posts/[id]/page.tsx) · [投稿フォーム](src/app/_components/admin/PostEditor.tsx) · [カテゴリ選択](src/app/_components/admin/CategoryPicker.tsx) · [下書き](src/app/_lib/draft.ts)                        |
@@ -70,6 +72,34 @@
 制作者のプロフィールと、このブログの概要・使用技術を紹介しています。
 
 ## 管理画面
+
+管理画面（`/admin` 以下）は、Supabase Auth でログインした管理者だけに表示します。
+
+### ログイン
+
+<table>
+  <tr><th>PC（入力エラーの表示）</th><th>スマートフォン</th></tr>
+  <tr>
+    <td valign="top"><img src="docs/images/pc/login.png" alt="ログイン（PC）" width="560"></td>
+    <td valign="top"><img src="docs/images/sp/login.png" alt="ログイン（スマートフォン）" width="200"></td>
+  </tr>
+</table>
+
+- メールアドレスとパスワードでログインします。入力規則は Zod で定義し、React Hook Form で欄ごとにエラーを表示します。
+- 未ログインで管理画面の URL を開くとログインページへ移動し、ログイン後は開こうとしていたページに戻ります。戻り先は管理画面内のパスに限定しています。
+- ヘッダの表示は認証状態で切り替わります。未ログインでは「ログイン」、ログイン済みでは「管理」と「ログアウト」を表示します。
+
+### 管理メニュー
+
+<table>
+  <tr><th>PC</th><th>スマートフォン</th></tr>
+  <tr>
+    <td valign="top"><img src="docs/images/pc/admin.png" alt="管理メニュー（PC）" width="560"></td>
+    <td valign="top"><img src="docs/images/sp/admin.png" alt="管理メニュー（スマートフォン）" width="200"></td>
+  </tr>
+</table>
+
+ログイン直後に開くページです。投稿とカテゴリの一覧・新規作成へ移動できます。
 
 ### 投稿の一覧
 
@@ -156,31 +186,40 @@
 
 - **画面**　Next.js 16（App Router）、React 19、TypeScript、Tailwind CSS 4、SWR
 - **投稿フォーム**　Tiptap 3、React Hook Form、Zod 4、DOMPurify
-- **データ管理**　Next.js Route Handlers、Prisma 7、SQLite
+- **データ管理**　Next.js Route Handlers、Prisma 7、PostgreSQL（Supabase）
+- **認証**　Supabase Auth（`@supabase/supabase-js`）
 
 ## 動かし方
 
-管理画面と書き込み用 API には認証がないため、Vercel の公開デモからは除外しています。
+管理画面はログインが必要ですが、書き込み用 API（`/api/admin/*`）にはまだ認可がないため、Vercel の公開デモからは管理画面と書き込み用 API を除外しています。公開デモだけは、ビルド時に作成した読み取り専用の SQLite を使います。
 
-Node.js 24.22.1 以降（22 系は 22.23.4 以降、26 系は 26.12.1 以降）を用意し、プロジェクト直下の `.env` に次の1行を記載します。
+Node.js 24.22.1 以降（22 系は 22.23.4 以降、26 系は 26.12.1 以降）と [Supabase](https://supabase.com/) のプロジェクトを用意し、プロジェクト直下の `.env` に次の4行を記載します。
 
 ```dotenv
-DATABASE_URL="file:./dev.db"
+# Supabase の「Connect」→「ORM」→「Prisma」からコピーする
+DATABASE_URL="postgresql://postgres.XXXX:YYYY@POOLER-HOST:6543/postgres?pgbouncer=true"
+DIRECT_URL="postgresql://postgres.XXXX:YYYY@POOLER-HOST:5432/postgres"
+
+# 「Settings」→「Data API」の URL（/rest/v1/ は付けない）と、「API Keys」の Publishable key
+NEXT_PUBLIC_SUPABASE_URL=https://ZZZZ.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_XXXX
 ```
+
+`DATABASE_URL` はアプリが、`DIRECT_URL` は `npx prisma db push` などの Prisma CLI が使います。
 
 ```bash
 npm install
-npx prisma db push
 npx prisma generate
+npx prisma db push
 ```
 
 サンプル記事を入れる場合だけ `npx prisma db seed` を実行します。**既存の投稿とカテゴリはすべて削除されます。**
 
-`npm run dev` で起動し、[記事一覧](http://localhost:3000) または [管理画面](http://localhost:3000/admin) を開きます。
+Supabase の「Authentication」→「Users」→「Add user」で管理者を1人作成します（「Auto confirm user?」にチェック）。作成後は「Sign In / Providers」で「Allow new users to sign up」をオフにします。
 
-Windows で初回の `npx prisma db push` が `Schema engine error` になり、`dev.db` が存在しない場合は、プロジェクト直下で PowerShell の `New-Item -ItemType File -Path dev.db` を実行してから `npx prisma db push` をやり直してください。
+`npm run dev` で起動し、[記事一覧](http://localhost:3000) を開きます。[管理画面](http://localhost:3000/admin) は、[ログイン](http://localhost:3000/login) すると使えます。
 
-`npm test` で[検索](src/app/api/_lib/search.test.ts)、[本文の処理](src/app/_lib/html.test.ts)、[入力規則](src/app/_lib/schemas.test.ts)、[URL のクエリ](src/app/_lib/postQuery.test.ts)をテストできます。
+`npm test` で[検索](src/app/api/_lib/search.test.ts)、[本文の処理](src/app/_lib/html.test.ts)、[入力規則](src/app/_lib/schemas.test.ts)、[URL のクエリ](src/app/_lib/postQuery.test.ts)、[ログイン](src/app/_lib/auth.test.ts)をテストできます。
 
 ## API
 
