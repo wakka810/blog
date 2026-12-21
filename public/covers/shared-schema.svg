@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#003b82"/>
+      <stop offset="65%" stop-color="#2c84c7"/>
+      <stop offset="100%" stop-color="#cfe4f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect x="460" y="84" width="280" height="86" fill="#0d2d2d" stroke="#ffffff" stroke-width="3"/>
+  <text x="600" y="140" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="42" font-weight="700" fill="#ffffff">schema</text>
+  <path d="M530 170L340 282M670 170L860 282" stroke="#ffffff" stroke-width="4" fill="none"/>
+  <g fill="#e5edf2" stroke="#0d2d2d" stroke-width="4">
+    <rect x="200" y="282" width="280" height="86"/>
+    <rect x="720" y="282" width="280" height="86"/>
+  </g>
+  <g font-family="'Times New Roman', Georgia, serif" font-size="40" font-weight="700" fill="#0d2d2d" text-anchor="middle">
+    <text x="340" y="338">Form</text>
+    <text x="860" y="338">API</text>
+  </g>
+  <rect x="28" y="28" width="1144" height="619" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+  <text x="84" y="492" font-family="'Times New Roman', Georgia, serif" font-size="80" font-weight="700" fill="#ffffff" stroke="#062244" stroke-width="3" paint-order="stroke">z.object({ ... })</text>
+  <rect x="0" y="575" width="1200" height="100" fill="#0d2d2d"/>
+  <text x="84" y="635" font-family="ui-monospace, Consolas, monospace" font-size="24" fill="#cbdbe5" letter-spacing="1">zodResolver / safeParse</text>
+</svg>

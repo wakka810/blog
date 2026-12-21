@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbdbe5"/>
+      <stop offset="100%" stop-color="#e5edf2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <text x="72" y="340" font-family="'Times New Roman', Georgia, serif" font-size="310" font-weight="700" fill="#9eb9c9">404</text>
+  <g font-family="'Times New Roman', Georgia, serif" font-size="64" font-weight="700" fill="#0d2d2d">
+    <text x="1116" y="156" text-anchor="end">400</text>
+    <text x="1116" y="240" text-anchor="end">409</text>
+    <text x="1116" y="324" text-anchor="end" fill="#b81d1d" text-decoration="line-through">500</text>
+  </g>
+  <rect x="28" y="28" width="1144" height="619" fill="none" stroke="#0d2d2d" stroke-width="3"/>
+  <text x="84" y="492" font-family="'Times New Roman', Georgia, serif" font-size="82" font-weight="700" fill="#0d2d2d">P2025 → 404</text>
+  <rect x="0" y="575" width="1200" height="100" fill="#0d2d2d"/>
+  <text x="84" y="635" font-family="ui-monospace, Consolas, monospace" font-size="24" fill="#cbdbe5" letter-spacing="1">PrismaClientKnownRequestError</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#002b70"/>
+      <stop offset="55%" stop-color="#006cc7"/>
+      <stop offset="100%" stop-color="#87d2f8"/>
+    </linearGradient>
+    <pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 12L12 0L24 12L12 24Z" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.32"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.45">
+    <ellipse cx="220" cy="430" rx="220" ry="64"/>
+    <ellipse cx="420" cy="450" rx="180" ry="52"/>
+    <ellipse cx="960" cy="410" rx="260" ry="74"/>
+    <ellipse cx="780" cy="460" rx="190" ry="48"/>
+  </g>
+  <rect x="0" y="450" width="1200" height="125" fill="url(#mesh)"/>
+  <line x1="0" y1="450" x2="1200" y2="450" stroke="#ffffff" stroke-width="3" opacity="0.85"/>
+  <rect x="28" y="28" width="1144" height="619" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+  <text x="84" y="255" font-family="'Times New Roman', Georgia, serif" font-size="112" font-weight="700" fill="#ffffff" stroke="#002255" stroke-width="3" paint-order="stroke" letter-spacing="4">wakka.log</text>
+  <text x="88" y="328" font-family="'Yu Mincho', 'Hiragino Mincho ProN', serif" font-size="34" fill="#ffffff" opacity="0.95" letter-spacing="6">このブログの構成と記録について</text>
+  <rect x="0" y="575" width="1200" height="100" fill="#0d2d2d"/>
+  <text x="84" y="635" font-family="ui-monospace, Consolas, monospace" font-size="24" fill="#cbdbe5" letter-spacing="2">about this blog</text>
+</svg>

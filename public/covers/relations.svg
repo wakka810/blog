@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#08305e"/>
+      <stop offset="60%" stop-color="#1872b8"/>
+      <stop offset="100%" stop-color="#b9dfef"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <g stroke="#ffffff" stroke-width="3" opacity="0.72">
+    <path d="M280 140L920 140M280 140L920 250M280 250L920 250M280 250L920 360M280 360L920 140"/>
+  </g>
+  <g fill="#ffffff" stroke="#0d2d2d" stroke-width="4">
+    <rect x="256" y="116" width="48" height="48"/>
+    <rect x="256" y="226" width="48" height="48"/>
+    <rect x="256" y="336" width="48" height="48"/>
+  </g>
+  <g fill="#0d2d2d" stroke="#ffffff" stroke-width="3">
+    <rect x="896" y="116" width="48" height="48"/>
+    <rect x="896" y="226" width="48" height="48"/>
+    <rect x="896" y="336" width="48" height="48"/>
+  </g>
+  <rect x="28" y="28" width="1144" height="619" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+  <text x="84" y="492" font-family="'Times New Roman', Georgia, serif" font-size="78" font-weight="700" fill="#ffffff" stroke="#062244" stroke-width="3" paint-order="stroke">deleteMany + create</text>
+  <rect x="0" y="575" width="1200" height="100" fill="#0d2d2d"/>
+  <text x="84" y="635" font-family="ui-monospace, Consolas, monospace" font-size="24" fill="#cbdbe5" letter-spacing="1">Post — PostCategory — Category</text>
+</svg>

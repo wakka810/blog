@@ -1,0 +1,5 @@
+.env*
+*.db*
+docs/
+devtools/
+src/generated/
