@@ -6,7 +6,7 @@
 
 開発中に調べたことや設計の理由を書き残すために、Next.js で作った技術ブログです。記事をすばやく探せることと、執筆を中断しても続きから書けることを重視しました。
 
-開発期間　2026年12月2日〜12月13日（約90時間）
+開発期間　2026年12月2日〜12月22日（約91時間）
 
 [公開ページ](#公開ページ) · [管理画面](#管理画面) · [使用技術](#使用技術) · [動かし方](#動かし方) · [API](#api) · [スマホ版のフルサイズ画像](docs/images/sp-full/)
 
@@ -28,7 +28,7 @@
 
 ## 公開ページ
 
-ページ全体の背景とロゴには[青空の写真](https://commons.wikimedia.org/wiki/File:Blue_Sky_with_Clouds.jpg)（CC0）を WebP に変換して使用し、中央カラムと濃紺の見出し帯で記事を読みやすくまとめました。
+ページ全体の背景とロゴには[青空の写真](https://commons.wikimedia.org/wiki/File:Blue_Sky_with_Clouds.jpg)（CC0）を WebP に変換して使用し、中央カラムと濃青緑の見出し帯で記事を読みやすくまとめました。
 
 ### トップページ
 
@@ -225,7 +225,7 @@ Vercel に公開するときは、`.env` と同じ4つの環境変数をプロ�
 
 `npm run dev` で起動し、[記事一覧](http://localhost:3000) を開きます。[管理画面](http://localhost:3000/admin) は、[ログイン](http://localhost:3000/login) すると使えます。
 
-`npm test` で[検索](src/app/api/_lib/search.test.ts)、[本文の処理](src/app/_lib/html.test.ts)、[入力規則](src/app/_lib/schemas.test.ts)、[URL のクエリ](src/app/_lib/postQuery.test.ts)、[ログイン](src/app/_lib/auth.test.ts)をテストできます。
+`npm test` で[検索](src/app/api/_lib/search.test.ts)、[本文の処理](src/app/_lib/html.test.ts)、[入力規則](src/app/_lib/schemas.test.ts)、[URL のクエリ](src/app/_lib/postQuery.test.ts)、[URL の処理](src/app/_lib/url.test.ts)、[ログイン](src/app/_lib/auth.test.ts)をテストできます。
 
 ## API
 
