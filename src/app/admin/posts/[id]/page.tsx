@@ -6,6 +6,7 @@ import Button, { LinkButton } from "@/app/_components/ui/Button";
 import StateMessage, { Loading } from "@/app/_components/ui/StateMessage";
 import PageTitle from "@/app/_components/ui/PageTitle";
 import { usePost } from "@/app/_hooks/useBlogData";
+import { decodeRouteParam } from "@/app/_lib/url";
 
 const BACK = { href: "/admin/posts", label: "投稿一覧" };
 
@@ -20,8 +21,8 @@ const PostEditor = dynamic(() => import("@/app/_components/admin/PostEditor"), {
 });
 
 const Page: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
-  const { data: post, error, mutate } = usePost(id);
+  const { id: rawId } = useParams<{ id: string }>();
+  const { data: post, error, mutate } = usePost(decodeRouteParam(rawId));
 
   return (
     <main>

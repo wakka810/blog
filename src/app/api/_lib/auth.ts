@@ -5,9 +5,10 @@ import { HttpError } from "./http";
 // Authorization ヘッダのアクセストークン (JWT) を Supabase で検証する。
 // 新規ユーザ登録を無効にしているので、ログインできるユーザは管理者だけになる。
 export const requireAdmin = async (req: NextRequest) => {
-  const token = (req.headers.get("Authorization") ?? "")
-    .replace(/^Bearer\s+/i, "")
-    .trim();
+  const match = (req.headers.get("Authorization") ?? "").match(
+    /^Bearer\s+(.+)$/i,
+  );
+  const token = match?.[1].trim() ?? "";
   if (!token) {
     throw new HttpError(401, "ログインが必要です");
   }

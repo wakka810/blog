@@ -89,8 +89,6 @@ const PostList: React.FC = () => {
                     すべての記事を見る
                   </LinkButton>
                 </StateMessage>
-              ) : process.env.NEXT_PUBLIC_DEMO === "1" ? (
-                <StateMessage title="まだ記事がありません" />
               ) : (
                 <StateMessage
                   title="まだ記事がありません"

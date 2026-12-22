@@ -15,6 +15,7 @@ import StateMessage, { Loading } from "@/app/_components/ui/StateMessage";
 import { usePost } from "@/app/_hooks/useBlogData";
 import { formatDate } from "@/app/_lib/format";
 import { estimateReadingMinutes, sanitizePostHtml } from "@/app/_lib/html";
+import { decodeRouteParam } from "@/app/_lib/url";
 import type { PostDetail } from "@/app/_types/Post";
 
 type ArticleProps = {
@@ -72,7 +73,7 @@ const Article: React.FC<ArticleProps> = (props) => {
                 <li key={category.id}>
                   <CategoryChip
                     name={category.name}
-                    href={`/?categoryId=${category.id}`}
+                    href={`/?categoryId=${encodeURIComponent(category.id)}`}
                   />
                 </li>
               ))}
@@ -99,7 +100,7 @@ const Article: React.FC<ArticleProps> = (props) => {
         <nav aria-label="前後の記事" className="grid gap-3 sm:grid-cols-2">
           {post.older ? (
             <Link
-              href={`/posts/${post.older.id}`}
+              href={`/posts/${encodeURIComponent(post.older.id)}`}
               className="panel-box group block transition-colors hover:bg-wash-bright"
             >
               <span className="panel-bar text-xs">
@@ -120,7 +121,7 @@ const Article: React.FC<ArticleProps> = (props) => {
           )}
           {post.newer && (
             <Link
-              href={`/posts/${post.newer.id}`}
+              href={`/posts/${encodeURIComponent(post.newer.id)}`}
               className="panel-box group block transition-colors hover:bg-wash-bright sm:text-right"
             >
               <span className="panel-bar justify-end text-xs">
@@ -144,8 +145,8 @@ const Article: React.FC<ArticleProps> = (props) => {
 };
 
 const Page: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
-  const { data: post, error, mutate } = usePost(id);
+  const { id: rawId } = useParams<{ id: string }>();
+  const { data: post, error, mutate } = usePost(decodeRouteParam(rawId));
 
   return (
     <main>

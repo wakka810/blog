@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const ADMIN_HOME = "/admin";
+const ADMIN_HOME = "/admin";
 
 export const loginInputSchema = z.object({
   email: z

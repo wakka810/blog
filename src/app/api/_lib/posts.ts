@@ -102,13 +102,15 @@ export const toPostData = async (input: PostInput) => {
     });
   }
 
-  const found = await prisma.category.count({
-    where: { id: { in: input.categoryIds } },
-  });
-  if (found !== input.categoryIds.length) {
-    throw new HttpError(400, "指定されたカテゴリの一部が存在しません", {
-      categoryIds: "存在しないカテゴリが含まれています",
+  if (input.categoryIds.length > 0) {
+    const found = await prisma.category.count({
+      where: { id: { in: input.categoryIds } },
     });
+    if (found !== input.categoryIds.length) {
+      throw new HttpError(400, "指定されたカテゴリの一部が存在しません", {
+        categoryIds: "存在しないカテゴリが含まれています",
+      });
+    }
   }
 
   return {

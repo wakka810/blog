@@ -22,8 +22,8 @@ const sha256Hex = async (file: File): Promise<string> => {
 
 // ファイル名を内容のハッシュ値にする。日本語のファイル名でも保存でき、同じ画像は1つにまとまる。
 export const uploadCoverImage = async (file: File): Promise<string> => {
-  if (!file.type.startsWith("image/")) {
-    throw new Error("画像ファイルを選択してください");
+  if (!file.type.startsWith("image/") || file.type === "image/svg+xml") {
+    throw new Error("PNG・JPEG・WebP などの画像ファイルを選択してください");
   }
   if (file.size > COVER_IMAGE_MAX_MB * 1024 * 1024) {
     throw new Error(`画像は ${COVER_IMAGE_MAX_MB}MB 以下にしてください`);

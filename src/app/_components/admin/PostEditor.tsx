@@ -182,21 +182,21 @@ const PostEditor: React.FC<Props> = (props) => {
     try {
       if (post) {
         const saved = await api.put<SavedPost>(
-          `/api/admin/posts/${post.id}`,
+          `/api/admin/posts/${encodeURIComponent(post.id)}`,
           input,
         );
         finishEditing({ ...input, content: saved.content });
         await revalidate();
         toast.success("投稿を更新しました", {
           label: "表示する",
-          href: `/posts/${post.id}`,
+          href: `/posts/${encodeURIComponent(post.id)}`,
         });
       } else {
         const saved = await api.post<SavedPost>("/api/admin/posts", input);
-        finishEditing(input);
+        finishEditing({ ...input, content: saved.content });
         await revalidate();
         toast.success("投稿を公開しました");
-        router.push(`/posts/${saved.id}`);
+        router.push(`/posts/${encodeURIComponent(saved.id)}`);
       }
     } catch (error) {
       showError(error);
@@ -214,7 +214,7 @@ const PostEditor: React.FC<Props> = (props) => {
 
     setIsDeleting(true);
     try {
-      await api.delete(`/api/admin/posts/${post.id}`);
+      await api.delete(`/api/admin/posts/${encodeURIComponent(post.id)}`);
       finishEditing(initialValues);
       await revalidate();
       toast.success(`「${post.title}」を削除しました`);
@@ -277,7 +277,11 @@ const PostEditor: React.FC<Props> = (props) => {
             削除
           </Button>
         )}
-        {post && <LinkButton href={`/posts/${post.id}`}>表示</LinkButton>}
+        {post && (
+          <LinkButton href={`/posts/${encodeURIComponent(post.id)}`}>
+            表示
+          </LinkButton>
+        )}
         <Button
           type="submit"
           form={FORM_ID}

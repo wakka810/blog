@@ -9,6 +9,7 @@ import Providers from "@/app/_components/Providers";
 import { site } from "@/app/_lib/site";
 
 export const metadata: Metadata = {
+  title: site.name,
   description: site.description,
 };
 

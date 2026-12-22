@@ -79,16 +79,19 @@ export const htmlToText = (html: string): string => {
     .trim();
 };
 
-export const isBlankHtml = (html: string): boolean =>
-  htmlToText(html) === "" && !/<img\s/i.test(html);
+export const isBlankHtml = (html: string): boolean => {
+  const clean = sanitizePostHtml(html);
+  return htmlToText(clean) === "" && !/<img\s/i.test(clean);
+};
 
 const HEADINGS_AND_CODE_BLOCKS = /<(h[1-6]|pre)\b[^>]*>[\s\S]*?<\/\1>/gi;
 
 export const makeExcerpt = (html: string, maxLength = 110): string => {
   const text = htmlToText(html.replace(HEADINGS_AND_CODE_BLOCKS, " "));
-  return text.length <= maxLength
+  const chars = Array.from(text);
+  return chars.length <= maxLength
     ? text
-    : `${text.slice(0, maxLength).trimEnd()}…`;
+    : `${chars.slice(0, maxLength).join("").trimEnd()}…`;
 };
 
 const CHARS_PER_MINUTE = 500;

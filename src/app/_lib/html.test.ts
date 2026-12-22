@@ -67,6 +67,8 @@ test("htmlToText はブロックの境目に空白を入れ、実体参照を戻
 test("isBlankHtml は空の段落を空とみなし、画像だけの本文は空とみなさない", () => {
   assert.equal(isBlankHtml("<p></p>"), true);
   assert.equal(isBlankHtml("<p>  </p><p><br></p>"), true);
+  assert.equal(isBlankHtml('<img src="javascript:alert(1)" alt="">'), true);
+  assert.equal(isBlankHtml('<img src="data:image/png;base64,AAAA">'), true);
   assert.equal(isBlankHtml('<img src="/covers/a.svg" alt="">'), false);
   assert.equal(isBlankHtml("<p>本文</p>"), false);
 });
@@ -74,6 +76,7 @@ test("isBlankHtml は空の段落を空とみなし、画像だけの本文は�
 test("makeExcerpt は指定文字数で切って三点リーダを付ける", () => {
   assert.equal(makeExcerpt("<p>あいうえお</p>", 10), "あいうえお");
   assert.equal(makeExcerpt("<p>あいうえおかきくけこ</p>", 5), "あいうえお…");
+  assert.equal(makeExcerpt("<p>🚀🎉✨🔥💡</p>", 3), "🚀🎉✨…");
 });
 
 test("makeExcerpt は見出しとコードブロックを抜粋に含めない", () => {

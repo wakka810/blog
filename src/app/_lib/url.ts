@@ -14,3 +14,11 @@ export const isStorageKey = (value: string): boolean =>
 
 export const isCoverImage = (value: string): boolean =>
   isStorageKey(value) || isImageLocation(value);
+
+export const decodeRouteParam = (value: string): string => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};

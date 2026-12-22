@@ -107,7 +107,7 @@ const PostTable: React.FC<Props> = (props) => {
                 />
                 <div className="min-w-0">
                   <Link
-                    href={`/admin/posts/${post.id}`}
+                    href={`/admin/posts/${encodeURIComponent(post.id)}`}
                     className="font-bold text-ink hover:text-accent-strong hover:underline"
                   >
                     {post.title}
@@ -121,14 +121,14 @@ const PostTable: React.FC<Props> = (props) => {
                   </p>
                   <div className="flex flex-wrap gap-x-4 text-xs">
                     <Link
-                      href={`/admin/posts/${post.id}`}
+                      href={`/admin/posts/${encodeURIComponent(post.id)}`}
                       aria-label={`「${post.title}」を編集`}
                       className={cn(rowActionClass, "text-accent")}
                     >
                       編集
                     </Link>
                     <Link
-                      href={`/posts/${post.id}`}
+                      href={`/posts/${encodeURIComponent(post.id)}`}
                       aria-label={`「${post.title}」を表示`}
                       className={cn(rowActionClass, "text-ink-soft")}
                     >

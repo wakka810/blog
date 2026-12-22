@@ -25,7 +25,7 @@ const request = async (path: string, init?: RequestInit): Promise<Response> => {
   try {
     res = await fetch(path, { cache: "no-store", ...init });
   } catch {
-    throw new ApiError(0, "サーバーに接続できませんでした");
+    throw new ApiError(0, "サーバに接続できませんでした");
   }
   if (!res.ok) {
     const body: ErrorBody = await res.json().catch(() => ({}));

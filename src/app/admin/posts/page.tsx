@@ -75,7 +75,9 @@ const PostList: React.FC = () => {
 
     setIsDeleting(true);
     const results = await Promise.allSettled(
-      targets.map((post) => api.delete(`/api/admin/posts/${post.id}`)),
+      targets.map((post) =>
+        api.delete(`/api/admin/posts/${encodeURIComponent(post.id)}`),
+      ),
     );
     const failed = results.filter((r) => r.status === "rejected").length;
     const deleted = targets.length - failed;

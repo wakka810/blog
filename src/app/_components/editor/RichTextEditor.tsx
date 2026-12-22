@@ -81,6 +81,17 @@ const RichTextEditor: React.FC<Props> = (props) => {
   );
 
   useEffect(() => {
+    if (!editor) return;
+    const dom = editor.view.dom;
+    dom.setAttribute("aria-invalid", String(!!errorId));
+    if (errorId) {
+      dom.setAttribute("aria-describedby", errorId);
+    } else {
+      dom.removeAttribute("aria-describedby");
+    }
+  }, [editor, errorId]);
+
+  useEffect(() => {
     if (editor && mode === "visual" && value !== toHtml(editor)) {
       editor.commands.setContent(value, { emitUpdate: false });
     }

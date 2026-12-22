@@ -9,11 +9,11 @@ type RouteParams = {
 
 const linkSelect = { id: true, title: true } as const;
 
-// デプロイ先で古い一覧が返らないよう、サーバ側のキャッシュを無効にする。
+// デプロイ先で古い記事データが返らないよう、サーバ側のキャッシュを無効にする。
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
 
-export const GET = async (req: NextRequest, routeParams: RouteParams) => {
+export const GET = async (_req: NextRequest, routeParams: RouteParams) => {
   try {
     const { id } = await routeParams.params;
     const post = await prisma.post.findUnique({
@@ -26,13 +26,23 @@ export const GET = async (req: NextRequest, routeParams: RouteParams) => {
 
     const [newer, older] = await Promise.all([
       prisma.post.findFirst({
-        where: { createdAt: { gt: post.createdAt } },
-        orderBy: { createdAt: "asc" },
+        where: {
+          OR: [
+            { createdAt: { gt: post.createdAt } },
+            { createdAt: post.createdAt, id: { gt: post.id } },
+          ],
+        },
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
         select: linkSelect,
       }),
       prisma.post.findFirst({
-        where: { createdAt: { lt: post.createdAt } },
-        orderBy: { createdAt: "desc" },
+        where: {
+          OR: [
+            { createdAt: { lt: post.createdAt } },
+            { createdAt: post.createdAt, id: { lt: post.id } },
+          ],
+        },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         select: linkSelect,
       }),
     ]);

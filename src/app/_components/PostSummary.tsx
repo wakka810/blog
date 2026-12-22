@@ -38,7 +38,7 @@ const PostSummary: React.FC<Props> = (props) => {
                   <li key={category.id}>
                     <CategoryChip
                       name={category.name}
-                      href={`/?categoryId=${category.id}`}
+                      href={`/?categoryId=${encodeURIComponent(category.id)}`}
                     />
                   </li>
                 ))}
@@ -47,7 +47,7 @@ const PostSummary: React.FC<Props> = (props) => {
           </div>
           <h2 className="mt-1 font-serif text-[14px] leading-snug font-bold text-ink">
             <Link
-              href={`/posts/${post.id}`}
+              href={`/posts/${encodeURIComponent(post.id)}`}
               className="after:absolute after:inset-0 hover:text-accent-strong hover:underline"
             >
               {post.title}

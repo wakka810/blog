@@ -16,6 +16,7 @@ import {
 } from "@/app/_hooks/useBlogData";
 import { api, errorMessage } from "@/app/_lib/api";
 import { formatDate } from "@/app/_lib/format";
+import { decodeRouteParam } from "@/app/_lib/url";
 import type { CategoryInput } from "@/app/_lib/schemas";
 import type { Category, CategoryWithCount } from "@/app/_types/Category";
 
@@ -39,7 +40,7 @@ const CategoryEditor: React.FC<EditorProps> = (props) => {
 
   const renameCategory = async (input: CategoryInput) => {
     const updated = await api.put<Category>(
-      `/api/admin/categories/${category.id}`,
+      `/api/admin/categories/${encodeURIComponent(category.id)}`,
       input,
     );
     await revalidate();
@@ -59,7 +60,9 @@ const CategoryEditor: React.FC<EditorProps> = (props) => {
 
     setIsDeleting(true);
     try {
-      await api.delete(`/api/admin/categories/${category.id}`);
+      await api.delete(
+        `/api/admin/categories/${encodeURIComponent(category.id)}`,
+      );
       onDeleted();
       router.replace("/admin/categories");
       await revalidate();
@@ -96,7 +99,7 @@ const CategoryEditor: React.FC<EditorProps> = (props) => {
           </h2>
           {category.postCount > POSTS_SHOWN && (
             <Link
-              href={`/admin/posts?categoryId=${category.id}`}
+              href={`/admin/posts?categoryId=${encodeURIComponent(category.id)}`}
               className="text-sm text-accent underline underline-offset-2"
             >
               すべて表示
@@ -118,7 +121,7 @@ const CategoryEditor: React.FC<EditorProps> = (props) => {
             {posts.data.items.map((post) => (
               <li key={post.id}>
                 <Link
-                  href={`/admin/posts/${post.id}`}
+                  href={`/admin/posts/${encodeURIComponent(post.id)}`}
                   className="flex items-baseline justify-between gap-4 px-4 py-3 hover:text-accent"
                 >
                   <span className="min-w-0 font-medium">{post.title}</span>
@@ -136,7 +139,8 @@ const CategoryEditor: React.FC<EditorProps> = (props) => {
 };
 
 const Page: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id: rawId } = useParams<{ id: string }>();
+  const id = decodeRouteParam(rawId);
   const categories = useCategories();
   const [isLeaving, setIsLeaving] = useState(false);
   const category = categories.data?.find((item) => item.id === id);

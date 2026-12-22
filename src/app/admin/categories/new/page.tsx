@@ -57,7 +57,7 @@ const Page: React.FC = () => {
                 <li key={category.id}>
                   <CategoryChip
                     name={category.name}
-                    href={`/admin/categories/${category.id}`}
+                    href={`/admin/categories/${encodeURIComponent(category.id)}`}
                   />
                 </li>
               ))}

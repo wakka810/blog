@@ -36,7 +36,9 @@ const Page: React.FC = () => {
 
     setDeletingId(category.id);
     try {
-      await api.delete(`/api/admin/categories/${category.id}`);
+      await api.delete(
+        `/api/admin/categories/${encodeURIComponent(category.id)}`,
+      );
       await revalidate();
       toast.success(`「${category.name}」を削除しました`);
     } catch (error) {
@@ -113,21 +115,21 @@ const Page: React.FC = () => {
                   >
                     <td className="px-4 py-3">
                       <Link
-                        href={`/admin/categories/${category.id}`}
+                        href={`/admin/categories/${encodeURIComponent(category.id)}`}
                         className="font-bold text-ink hover:text-accent-strong hover:underline"
                       >
                         {category.name}
                       </Link>
                       <div className="flex flex-wrap gap-x-4 text-xs">
                         <Link
-                          href={`/admin/categories/${category.id}`}
+                          href={`/admin/categories/${encodeURIComponent(category.id)}`}
                           aria-label={`「${category.name}」を編集`}
                           className={cn(rowActionClass, "text-accent")}
                         >
                           編集
                         </Link>
                         <Link
-                          href={`/?categoryId=${category.id}`}
+                          href={`/?categoryId=${encodeURIComponent(category.id)}`}
                           aria-label={`「${category.name}」の記事を表示`}
                           className={cn(rowActionClass, "text-ink-soft")}
                         >
@@ -147,7 +149,7 @@ const Page: React.FC = () => {
                     <td className="px-4 py-3 text-right font-mono text-sm">
                       {category.postCount > 0 ? (
                         <Link
-                          href={`/admin/posts?categoryId=${category.id}`}
+                          href={`/admin/posts?categoryId=${encodeURIComponent(category.id)}`}
                           className="text-accent underline-offset-2 hover:underline"
                         >
                           {category.postCount}
