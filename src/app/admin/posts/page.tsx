@@ -74,27 +74,30 @@ const PostList: React.FC = () => {
     if (!confirmed) return;
 
     setIsDeleting(true);
-    const results = await Promise.allSettled(
-      targets.map((post) =>
-        api.delete(`/api/admin/posts/${encodeURIComponent(post.id)}`),
-      ),
-    );
-    const failed = results.filter((r) => r.status === "rejected").length;
-    const deleted = targets.length - failed;
+    try {
+      const results = await Promise.allSettled(
+        targets.map((post) =>
+          api.delete(`/api/admin/posts/${encodeURIComponent(post.id)}`),
+        ),
+      );
+      const failed = results.filter((r) => r.status === "rejected").length;
+      const deleted = targets.length - failed;
 
-    if (deleted === items.length && query.page > 1) {
-      update({ page: query.page - 1 });
-    }
-    await revalidate();
-    setSelectedIds(new Set());
-    setIsDeleting(false);
+      if (deleted === items.length && query.page > 1) {
+        update({ page: query.page - 1 });
+      }
+      await revalidate();
+      setSelectedIds(new Set());
 
-    if (failed > 0) {
-      toast.error(`${failed} 件の投稿を削除できませんでした`);
-    } else if (single) {
-      toast.success(`「${targets[0].title}」を削除しました`);
-    } else {
-      toast.success(`${deleted} 件の投稿を削除しました`);
+      if (failed > 0) {
+        toast.error(`${failed} 件の投稿を削除できませんでした`);
+      } else if (single) {
+        toast.success(`「${targets[0].title}」を削除しました`);
+      } else {
+        toast.success(`${deleted} 件の投稿を削除しました`);
+      }
+    } finally {
+      setIsDeleting(false);
     }
   };
 

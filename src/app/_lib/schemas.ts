@@ -17,7 +17,7 @@ export const postInputSchema = z.object({
     .string("本文を入力してください")
     .max(CONTENT_MAX, "本文が長すぎます")
     .refine((html) => !isBlankHtml(html), "本文を入力してください"),
-  coverImageKey: z
+  coverImageURL: z
     .string("カバー画像を指定してください")
     .trim()
     .min(1, "カバー画像を指定してください")

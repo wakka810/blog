@@ -4,11 +4,11 @@ import { isStorageKey } from "./url";
 const BUCKET = "cover-image";
 export const COVER_IMAGE_MAX_MB = 5;
 
-// アップロードした画像はキーから公開 URL を求める。URL やサイト内パスはそのまま使う。
-export const coverImageUrl = (key: string): string =>
-  isStorageKey(key)
-    ? supabase.storage.from(BUCKET).getPublicUrl(key).data.publicUrl
-    : key;
+// ストレージキーは公開 URL に変換し、URL やサイト内パスはそのまま使う。
+export const coverImageUrl = (value: string): string =>
+  isStorageKey(value)
+    ? supabase.storage.from(BUCKET).getPublicUrl(value).data.publicUrl
+    : value;
 
 const sha256Hex = async (file: File): Promise<string> => {
   const digest = await crypto.subtle.digest(
@@ -37,5 +37,5 @@ export const uploadCoverImage = async (file: File): Promise<string> => {
   if (error) {
     throw new Error(`画像のアップロードに失敗しました（${error.message}）`);
   }
-  return data.path;
+  return supabase.storage.from(BUCKET).getPublicUrl(data.path).data.publicUrl;
 };

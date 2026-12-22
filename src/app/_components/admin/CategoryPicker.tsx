@@ -28,6 +28,7 @@ const CategoryPicker: React.FC<Props> = (props) => {
     );
 
   const addCategory = async () => {
+    if (isAdding) return;
     const parsed = categoryInputSchema.safeParse({ name: newName });
     if (!parsed.success) {
       setError(parsed.error.issues[0].message);
@@ -90,7 +91,7 @@ const CategoryPicker: React.FC<Props> = (props) => {
               setError("");
             }}
             onKeyDown={(e) => {
-              if (e.key === "Enter") {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 addCategory();
               }

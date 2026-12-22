@@ -83,7 +83,7 @@ const Article: React.FC<ArticleProps> = (props) => {
 
         <div className="px-4 py-4 sm:px-5 sm:py-5">
           <CoverImage
-            src={post.coverImageKey}
+            src={post.coverImageURL}
             alt=""
             preload
             className="mx-auto mb-5 max-w-sm border border-ink"

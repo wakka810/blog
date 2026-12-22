@@ -15,7 +15,7 @@ type InsertPanelProps = {
 
 const submitOnEnter =
   (apply: () => void) => (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
       e.preventDefault();
       apply();
     }

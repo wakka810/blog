@@ -81,7 +81,7 @@ await prisma.post.update({
   data: {
     title,
     content,
-    coverImageKey,
+    coverImageURL,
     categories: {
       deleteMany: {},
       create: categoryIds.map((categoryId) => ({ categoryId })),
@@ -206,7 +206,7 @@ const main = async () => {
         id: post.cover.replace(/\.svg$/, ""),
         title: post.title,
         content: sanitizePostHtml(post.content.join("")),
-        coverImageKey: `/covers/${post.cover}`,
+        coverImageURL: `/covers/${post.cover}`,
         createdAt: new Date(post.createdAt),
         updatedAt: new Date(post.updatedAt ?? post.createdAt),
         categories: {

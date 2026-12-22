@@ -37,7 +37,7 @@ import type { PostDetail } from "@/app/_types/Post";
 const EMPTY_VALUES: PostFormValues = {
   title: "",
   content: "",
-  coverImageKey: "",
+  coverImageURL: "",
   categoryIds: [],
 };
 
@@ -48,20 +48,20 @@ type SavedPost = {
   id: string;
   title: string;
   content: string;
-  coverImageKey: string;
+  coverImageURL: string;
 };
 
 const toFormValues = (post: PostDetail): PostFormValues => ({
   title: post.title,
   content: post.content,
-  coverImageKey: post.coverImageKey,
+  coverImageURL: post.coverImageURL,
   categoryIds: post.categories.map((category) => category.id),
 });
 
 const isSameValues = (a: PostFormValues, b: PostFormValues) =>
   a.title === b.title &&
   a.content === b.content &&
-  a.coverImageKey === b.coverImageKey &&
+  a.coverImageURL === b.coverImageURL &&
   a.categoryIds.length === b.categoryIds.length &&
   a.categoryIds.every((id) => b.categoryIds.includes(id));
 
@@ -102,7 +102,7 @@ const PostEditor: React.FC<Props> = (props) => {
     defaultValues: initialValues,
   });
   const values = useWatch({ control });
-  const coverImageKey = values.coverImageKey?.trim() ?? "";
+  const coverImageURL = values.coverImageURL?.trim() ?? "";
   const isBusy = isSubmitting || isDeleting;
 
   const handleCoverImageFile = async (
@@ -116,7 +116,7 @@ const PostEditor: React.FC<Props> = (props) => {
     setIsUploading(true);
     try {
       const key = await uploadCoverImage(file);
-      setValue("coverImageKey", key, {
+      setValue("coverImageURL", key, {
         shouldDirty: true,
         shouldValidate: true,
       });
@@ -385,34 +385,34 @@ const PostEditor: React.FC<Props> = (props) => {
               画像をアップロード
             </Button>
             <Field
-              id="coverImageKey"
+              id="coverImageURL"
               label="画像の保存先またはURL"
-              error={errors.coverImageKey?.message}
+              error={errors.coverImageURL?.message}
               hint={`${COVER_IMAGE_MAX_MB}MB までの画像をアップロードすると自動で入力されます`}
               required
             >
               <input
-                id="coverImageKey"
+                id="coverImageURL"
                 type="text"
                 autoComplete="off"
                 placeholder="https://"
                 aria-required
-                aria-invalid={!!errors.coverImageKey}
+                aria-invalid={!!errors.coverImageURL}
                 aria-describedby={describedBy(
-                  "coverImageKey",
-                  errors.coverImageKey?.message,
+                  "coverImageURL",
+                  errors.coverImageURL?.message,
                   "hint",
                 )}
                 className={cn(
-                  controlClass(!!errors.coverImageKey),
+                  controlClass(!!errors.coverImageURL),
                   "h-10 text-sm",
                 )}
-                {...register("coverImageKey")}
+                {...register("coverImageURL")}
               />
             </Field>
-            {isCoverImage(coverImageKey) && (
+            {isCoverImage(coverImageURL) && (
               <CoverImage
-                src={coverImageKey}
+                src={coverImageURL}
                 alt="カバー画像のプレビュー"
                 className="mt-3 border border-ink"
               />

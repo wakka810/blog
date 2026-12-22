@@ -52,7 +52,7 @@ Content-Type: application/json
 {
   "title": "投稿X",
   "content": "<p>投稿Xの本文。</p>",
-  "coverImageKey": "/covers/about.svg",
+  "coverImageURL": "/covers/about.svg",
   "categoryIds": ["{{category_id}}"]
 }
 
@@ -64,7 +64,7 @@ Content-Type: application/json
 {
   "title": "投稿Z",
   "content": "<h2>見出し</h2><p>投稿Zの本文。</p>",
-  "coverImageKey": "/covers/about.svg",
+  "coverImageURL": "/covers/about.svg",
   "categoryIds": []
 }
 
@@ -80,7 +80,7 @@ Content-Type: application/json
 {
   "title": "",
   "content": "<p></p>",
-  "coverImageKey": "not-a-url",
+  "coverImageURL": "not-a-url",
   "categoryIds": []
 }
 
